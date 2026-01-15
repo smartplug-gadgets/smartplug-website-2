@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartPlug | Coming Soon</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100svh;
+      background: #f2f1ee;
+      color: #3a3a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ===== Calm Monochrome Background ===== */
+    .background {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.04), rgba(0,0,0,0.08)),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0,0,0,0.015) 0,
+          rgba(0,0,0,0.015) 1px,
+          transparent 1px,
+          transparent 14px
+        );
+      z-index: -2;
+    }
+
+    /* SVG-like silhouette pattern */
+    .background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' fill='none' stroke='%23999999' stroke-width='2' opacity='0.35'%3E%3Crect x='40' y='40' width='60' height='40' rx='4'/%3E%3Ccircle cx='140' cy='60' r='18'/%3E%3Cpath d='M40 140h40v20H40z'/%3E%3Cpath d='M120 120h40v40h-40z'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      opacity: 0.45;
+    }
+    /* Subtle background motion */
+   @keyframes gentleDrift {
+   from { background-position: 0 0; }
+   to { background-position: 200px 200px; }
+   }
+
+   .background::after {
+    animation: gentleDrift 120s linear infinite;
+    }
+
+    /* ===== Main Content ===== */
+    .container {
+      max-width: 640px;
+      padding: 56px 28px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-size: 3rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      color: #00ff99
+    }
+
+    .logo span {
+      font-weight: 300;
+      color: #6a6a6a;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #555;
+  margin-bottom: 36px;
+  text-shadow:
+    0 0 6px rgba(0, 255, 160, 0.15);
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: rgba(240, 240, 238, 1.85);
+      text-decoration: none;
+      color: #2e2e2e;
+      font-size: 0.95rem;
+      margin-bottom: 42px;
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.54);
+    }
+
+    .whatsapp-btn:hover {
+      background: rgba(240, 240, 238, 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: rgba(240, 240, 238, 0.85);
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 18px 16px;
+      border-radius: 14px;
+      min-width: 82px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #6a6a6a;
+    }
+
+    .time-box small {
+      font-size: 0.75rem;
+      opacity: 0.65;
+      letter-spacing: 0.5px;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.7rem; }
+      .logo { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background"></div>
+
+  <main class="container">
+    <div class="logo">Smart<span>Plug</span></div>
+
+    <h1>The future Is Coming</h1>
+
+    <p>
+      SmartPlug is launching soon — a calmer, smarter way to power,
+      control, and automate your everyday devices.
+
+      Our website is currently under development, stay tuned!
+    </p>
+
+    <!-- WhatsApp Button -->
+    <a
+      class="whatsapp-btn"
+      href="https://wa.me/278623023019?text=Hi%20SmartPlug%2C%20I%20would%20like%20to%20join%20the%20conversation."
+      target="_blank"
+      rel="noopener"
+    >
+      💬 Join our WhatsApp conversation for exclusive offers and launch details
+    </a>
+
+    <div class="countdown" aria-label="Countdown timer">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>DAYS</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>HOURS</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>MINUTES</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>SECONDS</small>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 SmartPlug. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    const launchDate = new Date("2026-03-01T00:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      if (distance <= 0) return;
+
+      document.getElementById("days").textContent =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      document.getElementById("hours").textContent =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+      document.getElementById("minutes").textContent =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+      document.getElementById("seconds").textContent =
+        Math.floor((distance / 1000) % 60);
+    }, 1000);
+  </script>
+</body>
+</html>
+
